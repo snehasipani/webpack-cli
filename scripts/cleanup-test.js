@@ -15,7 +15,9 @@ const outputDirectories = [
   "stats.json",
 ];
 
-const folderStrategy = (stats, file) => stats.isDirectory() && outputDirectories.includes(file);
+// Match known test/build output artifacts (files or directories).
+// Strategy is used only to detect parent test folders that need cleanup.
+const folderStrategy = (_stats, file) => outputDirectories.includes(file);
 
 const cleanupOutputDirs = () => {
   for (const outputFolder of collectTestFolders(folderStrategy)) {
